@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Psychedelic Music Visualizer</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="viz"></canvas>
+
+      <div class="hud">
+        <div class="header-row">
+          <h1>Visualizer</h1>
+          <div id="recordingIndicator" class="recording-indicator hidden">REC</div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="audio">Audio</button>
+          <button class="tab-btn" data-tab="visual">Visual</button>
+          <button class="tab-btn" data-tab="export">Export</button>
+        </div>
+
+        <div id="tab-audio" class="tab-content active">
+          <div class="control-row">
+            <label for="audioFile">Audio file</label>
+            <input id="audioFile" type="file" accept="audio/*,.mp3,.wav,.flac" />
+          </div>
+          <div class="control-row inline">
+            <button id="playPause" disabled>Play</button>
+            <p id="status">Load a file</p>
+          </div>
+        </div>
+
+        <div id="tab-visual" class="tab-content">
+          <div class="control-row">
+            <label for="sceneSelect">Scene</label>
+            <select id="sceneSelect">
+              <option value="embodiment">Embodiment</option>
+              <option value="abstraction">Abstraction</option>
+              <option value="dissolution">Dissolution</option>
+            </select>
+          </div>
+          <div class="control-row inline">
+            <label class="toggle" for="autoSwitch">
+              <input id="autoSwitch" type="checkbox" checked />
+              <span>Auto-switch</span>
+            </label>
+            <label class="toggle" for="bloomToggle">
+              <input id="bloomToggle" type="checkbox" checked />
+              <span>Bloom</span>
+            </label>
+          </div>
+          <div class="control-row">
+            <label for="intensity">Intensity</label>
+            <input id="intensity" type="range" min="0.2" max="2.5" step="0.01" value="1" />
+          </div>
+          <div class="control-row">
+            <label for="hueShift">Hue shift</label>
+            <input id="hueShift" type="range" min="-180" max="180" step="1" value="0" />
+          </div>
+        </div>
+
+        <div id="tab-export" class="tab-content">
+          <div class="control-row">
+            <label for="recBitrate">Bitrate (Mbps)</label>
+            <input id="recBitrate" type="number" value="12" min="1" max="50" />
+          </div>
+          <button id="record" class="secondary" disabled>Start Recording</button>
+        </div>
+
+        <div class="shortcuts-hint">
+          [Space]: Play/Pause | [R]: Record | [1-3]: Scenes
+        </div>
+        <p id="telemetry">Scene: embodiment | BPM: -- | Flux: -- | Score: --</p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
